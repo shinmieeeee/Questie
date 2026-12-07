@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/group_model.dart';
 import '../models/pet_model.dart';
@@ -24,6 +25,7 @@ class AppState extends ChangeNotifier {
   List<Group> groups = [];
 
   Set<int> _kTask = {};
+  Set<int> _kSubject = {};
   Timer? _deb;
   Timer? _poll;
 
@@ -50,7 +52,10 @@ class AppState extends ChangeNotifier {
   set helped(int v) => profile.helped = v;
 
   int get mode => profile.themeMode;
-  set mode(int v) => profile.themeMode = v;
+  set mode(int v) {
+    profile.themeMode = v;
+    _saveMode(v);
+  }
 
   List<String> get owned => profile.owned;
   set owned(List<String> v) => profile.owned = v;
@@ -71,11 +76,15 @@ class AppState extends ChangeNotifier {
   String get petHappy => petModel.happyAsset;
 
   DateTime get today => day(DateTime.now());
+
+  // Welcome / sign in / sign up (signed out) are always light.
   bool get dark =>
-      mode == 2 ||
-          (mode == 1 &&
-              WidgetsBinding.instance.platformDispatcher.platformBrightness ==
-                  Brightness.dark);
+      signedIn &&
+          (mode == 2 ||
+              (mode == 1 &&
+                  WidgetsBinding.instance.platformDispatcher
+                      .platformBrightness ==
+                      Brightness.dark));
 
   int get questsDone =>
       groups.fold(0, (a, g) => a + g.quests.where((q) => q.rewarded).length);
@@ -99,6 +108,24 @@ class AppState extends ChangeNotifier {
     }
     return null;
   }
+
+  /// Remembers the Light/System/Dark choice on this device.
+  Future<void> loadLocalPrefs() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      final m = p.getInt('theme_mode');
+      if (m != null && m >= 0 && m <= 2) profile.themeMode = m;
+    } catch (_) {}
+  }
+
+  void _saveMode(int v) {
+    SharedPreferences.getInstance()
+        .then((p) => p.setInt('theme_mode', v))
+        .catchError((_) => false);
+  }
+
+  /// Rebuilds the UI without triggering a Supabase sync.
+  void refreshTheme() => super.notifyListeners();
 
   Future<void> loadAll() async {
     final u = sb.auth.currentUser;
@@ -124,6 +151,7 @@ class AppState extends ChangeNotifier {
         for (final r in await sb.from('subjects').select().eq('owner_id', uid))
           Subject.fromRow(Map<String, dynamic>.from(r as Map))
       ];
+      _kSubject = subjects.map((s) => s.id).toSet();
       tasks = [
         for (final r in await sb.from('tasks').select().eq('owner_id', uid))
           Task.fromRow(Map<String, dynamic>.from(r as Map))
@@ -202,6 +230,13 @@ class AppState extends ChangeNotifier {
         await sb.from('tasks').delete().inFilter('id', gone.toList());
       }
       _kTask = tasks.map((t) => t.id).toSet();
+
+      final goneSubjects =
+      _kSubject.difference(subjects.map((s) => s.id).toSet());
+      if (goneSubjects.isNotEmpty) {
+        await sb.from('subjects').delete().inFilter('id', goneSubjects.toList());
+      }
+      _kSubject = subjects.map((s) => s.id).toSet();
     } catch (_) {}
   }
 
@@ -223,6 +258,7 @@ class AppState extends ChangeNotifier {
     groups = [];
     owned = ['Cozy Rug'];
     _kTask = {};
+    _kSubject = {};
     super.notifyListeners();
   }
 }

@@ -41,7 +41,9 @@ class Group {
       })  : members = members ?? [],
         quests = quests ?? [];
 
-  String get pet => 'assets/images/happy_dog.png';
+  String get pet => petType == 'dog'
+      ? 'assets/images/happy_dog.png'
+      : 'assets/images/happy_cat.png';
   List<Quest> get active => quests.where((q) => !q.complete).toList();
 
   String nameOf(String uid) {

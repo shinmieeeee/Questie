@@ -38,6 +38,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return ListenableBuilder(
       listenable: controller,
       builder: (_, _) => Scaffold(
+        backgroundColor: bg,
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.all(20),

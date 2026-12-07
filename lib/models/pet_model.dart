@@ -11,8 +11,10 @@ class PetModel {
     this.xp = 0,
   });
 
-  String get idleAsset => 'assets/images/cat_idle.png';
-  String get happyAsset => 'assets/images/happy_cat.png';
+  String get _kind => type == 'dog' ? 'dog' : 'cat';
+
+  String get idleAsset => 'assets/images/${_kind}_idle.png';
+  String get happyAsset => 'assets/images/happy_$_kind.png';
   double get xpProgress => (xp / 500).clamp(0.0, 1.0);
   int get xpToNextLevel => 500 - xp;
 }

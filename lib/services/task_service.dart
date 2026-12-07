@@ -38,6 +38,14 @@ class TaskService {
 
   static void deleteTask(Task task) => app.change(() => app.tasks.remove(task));
 
+  /// NEW: Removes the subject and every task that belongs to it.
+  static void deleteSubject(Subject subject) {
+    app.change(() {
+      app.tasks.removeWhere((t) => t.subject == subject.id);
+      app.subjects.removeWhere((s) => s.id == subject.id);
+    });
+  }
+
   static void addSubject(String code, String name, int color) {
     app.change(
           () => app.subjects.add(

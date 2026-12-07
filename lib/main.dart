@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'config.dart';
 import 'screens/choose_companion/choose_companion_screen.dart';
@@ -42,6 +43,7 @@ Future<void> main() async {
     debugPrint('Supabase init failed: $e\n$st');
   }
 
+  await app.loadLocalPrefs();
   runApp(const QuestieApp());
   await DeepLinkService.init();
 
@@ -66,8 +68,34 @@ void rebuildAll() {
   WidgetsBinding.instance.rootElement?.visitChildren(v);
 }
 
-class QuestieApp extends StatelessWidget {
+class QuestieApp extends StatefulWidget {
   const QuestieApp({super.key});
+
+  @override
+  State<QuestieApp> createState() => _QuestieAppState();
+}
+
+class _QuestieAppState extends State<QuestieApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // When the theme is "System", follow the phone switching light <-> dark.
+  @override
+  void didChangePlatformBrightness() {
+    if (app.mode == 1) {
+      app.refreshTheme();
+      WidgetsBinding.instance.addPostFrameCallback((_) => rebuildAll());
+    }
+  }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -79,6 +107,10 @@ class QuestieApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         navigatorKey: navKey,
         theme: AppTheme.build(b),
+        builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+          value: app.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+          child: child!,
+        ),
         home: app.signedIn
             ? (app.onboarded
             ? const QuestieBottomNav()
