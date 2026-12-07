@@ -37,7 +37,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
               textAlign: TextAlign.center,
             ),
           ),
-          lbl('Subject code *'),
+          lbl('Subject code'),
           TextField(
             controller: controller.codeController,
             decoration: dec('e.g. CS 211'),

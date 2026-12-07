@@ -11,8 +11,9 @@ class Member {
 class GroupDraft {
   final String name;
   final String desc;
+  final String? iconPath;
 
-  GroupDraft(this.name, this.desc);
+  GroupDraft(this.name, this.desc, {this.iconPath});
 }
 
 class Group {

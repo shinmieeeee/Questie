@@ -30,7 +30,7 @@ class MyPetScreen extends StatelessWidget {
           ),
           child: Column(
             children: [
-              Image.asset(app.pet, height: 170),
+              Image.asset(app.petModel.happyAsset, height: 170),
               Text('${app.petName} ♡', style: h1.copyWith(fontSize: 26)),
               Text('Level ${app.lvl}', style: b1.copyWith(fontSize: 16)),
               Pb(app.xp / 500),

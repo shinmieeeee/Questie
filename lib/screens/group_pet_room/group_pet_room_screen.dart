@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../models/group_model.dart';
 import '../../models/room_decoration_model.dart';
 import '../../services/supabase_service.dart';
-import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/companion_header_cats.dart';
 import '../../widgets/questie_text_field.dart';
@@ -28,58 +27,76 @@ class GroupPetRoomScreen extends StatelessWidget {
           Container(
             height: 190,
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [soft, soft2]),
               borderRadius: BorderRadius.circular(22),
             ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Positioned(
-                  right: 12,
-                  top: 12,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFF0C4),
-                      borderRadius: BorderRadius.circular(99),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(22),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(
+                      'assets/images/petroom_bgimage.png',
+                      fit: BoxFit.cover,
                     ),
-                    child: Text(
-                      '🪙 ${app.coins} coins',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF8A6A10),
+                  ),
+                  Positioned(
+                    left: 12,
+                    top: 12,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFF0C4),
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                      child: Text(
+                        '🪙 ${app.coins} coins',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF8A6A10),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                Positioned(
-                  bottom: 26,
-                  child: Container(
-                    width: 190,
-                    height: 34,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFA8D3A0),
-                      borderRadius: BorderRadius.circular(99),
+                  if (app.owned.contains('Bookshelf'))
+                    Positioned(
+                      right: 4,
+                      bottom: 0,
+                      child: Image.asset(
+                        'assets/icons/bookshelf.png',
+                        width: 190,
+                        height: 230,
+                        fit: BoxFit.contain,
+                      ),
                     ),
+                  if (app.owned.contains('Cozy Rug'))
+                    Positioned(
+                      bottom: 12,
+                      child: Image.asset(
+                        'assets/icons/rug.png',
+                        width: 150,
+                        height: 75,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  if (app.owned.contains('Study Lamp'))
+                    Positioned(
+                      left: 48,
+                      bottom: 14,
+                      child: Image.asset(
+                        'assets/icons/lamp.png',
+                        width: 95,
+                        height: 115,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  Positioned(
+                    bottom: 22,
+                    child: Image.asset(g.pet, height: g.petType == 'dog' ? 132 : 110),
                   ),
-                ),
-                Positioned(
-                  bottom: 34,
-                  child: Image.asset(g.pet, height: 120),
-                ),
-                Positioned(
-                  left: 14,
-                  bottom: 14,
-                  child: Text(
-                    [
-                      for (final d in RoomDecoration.catalog)
-                        if (app.owned.contains(d.name)) d.emoji
-                    ].join(' '),
-                    style: const TextStyle(fontSize: 26),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 12),

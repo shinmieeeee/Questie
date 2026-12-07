@@ -30,7 +30,7 @@ class DecorationItemCard extends StatelessWidget {
     return Card2(
       child: Row(
         children: [
-          IconBox(Text(item.emoji, style: const TextStyle(fontSize: 22))),
+          IconBox(Image.asset(item.imagePath, width: 24, height: 24)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

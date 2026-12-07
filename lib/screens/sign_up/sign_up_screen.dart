@@ -82,7 +82,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 controller: controller.confirmController,
                 obscureText: controller.hidePassword,
                 decoration: dec(
-                  'Repeat password',
+                  'Confirm password',
                   prefix: const Icon(Icons.lock_outline, color: pr),
                   suffix: eye(),
                 ),

@@ -45,13 +45,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 12),
             const PetSummaryCard(),
             const TodaysFocusCard(),
-            Row(
-              children: [
-                Text('Ongoing Quests', style: b1),
-                const Spacer(),
-                Text('View All ›', style: s1),
-              ],
-            ),
+            Text('Ongoing Quests', style: b1),
             const SizedBox(height: 8),
             if (activeQuests.isEmpty)
               Padding(

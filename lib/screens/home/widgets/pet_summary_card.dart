@@ -18,7 +18,7 @@ class PetSummaryCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Image.asset(app.pet, height: 96),
+          Image.asset(app.petModel.happyAsset, height: 96),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
