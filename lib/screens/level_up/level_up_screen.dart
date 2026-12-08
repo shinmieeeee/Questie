@@ -28,7 +28,11 @@ class LevelUpScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(controller.petHappyAsset, height: 130),
+            SizedBox(
+              width: 130,
+              height: 130,
+              child: Image.asset(controller.petHappyAsset, fit: BoxFit.contain),
+            ),
             const SizedBox(height: 8),
             Text(
               'Level Up!',

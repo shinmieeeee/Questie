@@ -72,7 +72,16 @@ class AppState extends ChangeNotifier {
   int get xp => petModel.xp;
   set xp(int v) => petModel.xp = v;
 
-  String get pet => petModel.idleAsset;
+  bool get isPetSad {
+    final now = today;
+    final overdueTask = tasks.any((t) => !t.done && day(t.due).isBefore(now));
+    final overdueQuest = groups.any((g) => g.isSad);
+    return overdueTask || overdueQuest;
+  }
+
+  String get currentPetAsset => isPetSad ? petModel.idleAsset : petModel.happyAsset;
+
+  String get pet => currentPetAsset;
   String get petHappy => petModel.happyAsset;
 
   DateTime get today => day(DateTime.now());

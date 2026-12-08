@@ -13,8 +13,16 @@ class PetModel {
 
   String get _kind => type == 'dog' ? 'dog' : 'cat';
 
-  String get idleAsset => 'assets/images/${_kind}_idle.png';
-  String get happyAsset => 'assets/images/happy_$_kind.png';
+  String get _levelSuffix {
+    if (level >= 10) return 'lvl10';
+    if (level >= 8) return 'lvl8-9';
+    if (level >= 6) return 'lvl6-7';
+    if (level >= 4) return 'lvl4-5';
+    return 'lvl1-3';
+  }
+
+  String get idleAsset => 'assets/images/sad${_kind}_$_levelSuffix.png';
+  String get happyAsset => 'assets/images/happy${_kind}_$_levelSuffix.png';
   double get xpProgress => (xp / 500).clamp(0.0, 1.0);
   int get xpToNextLevel => 500 - xp;
 }

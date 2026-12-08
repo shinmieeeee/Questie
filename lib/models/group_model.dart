@@ -42,9 +42,26 @@ class Group {
       })  : members = members ?? [],
         quests = quests ?? [];
 
-  String get pet => petType == 'dog'
-      ? 'assets/images/happy_dog.png'
-      : 'assets/images/happy_cat.png';
+  String get _levelSuffix {
+    if (lvl >= 10) return 'lvl10';
+    if (lvl >= 8) return 'lvl8-9';
+    if (lvl >= 6) return 'lvl6-7';
+    if (lvl >= 4) return 'lvl4-5';
+    return 'lvl1-3';
+  }
+
+  DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
+
+  bool get isSad {
+    final now = _day(DateTime.now());
+    return active.any((q) => _day(q.due).isBefore(now));
+  }
+
+  String get pet {
+    final kind = petType == 'dog' ? 'dog' : 'cat';
+    final mood = isSad ? 'sad' : 'happy';
+    return 'assets/images/$mood${kind}_$_levelSuffix.png';
+  }
   List<Quest> get active => quests.where((q) => !q.complete).toList();
 
   String nameOf(String uid) {

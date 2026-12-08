@@ -93,7 +93,11 @@ class GroupPetRoomScreen extends StatelessWidget {
                     ),
                   Positioned(
                     bottom: 22,
-                    child: Image.asset(g.pet, height: g.petType == 'dog' ? 132 : 110),
+                    child: SizedBox(
+                      width: 130,
+                      height: 130,
+                      child: Image.asset(g.pet, fit: BoxFit.contain),
+                    ),
                   ),
                 ],
               ),

@@ -33,7 +33,11 @@ class SubjectDetailsScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Text(
-                subject.shortCode,
+                subject.code.isNotEmpty
+                    ? subject.shortCode
+                    : (subject.name.length >= 2
+                        ? subject.name.substring(0, 2).toUpperCase()
+                        : subject.name.toUpperCase()),
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w800,
@@ -46,8 +50,11 @@ class SubjectDetailsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(subject.code, style: h1.copyWith(fontSize: 17)),
-                  Text(subject.name, style: s1),
+                  Text(
+                    subject.code.isNotEmpty ? subject.code : subject.name,
+                    style: h1.copyWith(fontSize: 17),
+                  ),
+                  if (subject.code.isNotEmpty) Text(subject.name, style: s1),
                   Pb(controller.progress),
                 ],
               ),

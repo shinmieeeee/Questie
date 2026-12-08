@@ -17,7 +17,10 @@ class TaskService {
     return levelledUp;
   }
 
-  static void addTask(Task task) => app.change(() => app.tasks.add(task));
+  static void addTask(Task task) => app.change(() {
+        app.tasks.add(task);
+        app.resetNotificationsRead();
+      });
 
   static void updateTask(
       Task target, {

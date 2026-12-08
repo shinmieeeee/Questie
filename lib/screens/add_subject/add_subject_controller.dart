@@ -14,11 +14,9 @@ class AddSubjectController extends ChangeNotifier {
   void save(BuildContext context) {
     final name = nameController.text.trim();
     final codeText = codeController.text.trim();
-    if (name.isEmpty && codeText.isEmpty) return;
-    final code = codeText.isEmpty
-        ? (name.length >= 3 ? name.substring(0, 3).toUpperCase() : name.toUpperCase())
-        : codeText;
-    final subjectName = name.isEmpty ? code : name;
+    if (name.isEmpty) return;
+    final code = codeText;
+    final subjectName = name;
 
     TaskService.addSubject(
       code,

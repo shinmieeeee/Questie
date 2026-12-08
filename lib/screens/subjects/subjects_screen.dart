@@ -48,7 +48,7 @@ class SubjectsScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: card,
-        title: Text('Delete ${subject.code}?', style: h1),
+        title: Text('Delete ${subject.code.isNotEmpty ? subject.code : subject.name}?', style: h1),
         content: Text(
           taskCount == 0
               ? 'This subject will be removed.'

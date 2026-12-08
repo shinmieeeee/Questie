@@ -55,7 +55,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
             decoration: dec(''),
             items: [
               for (final s in app.subjects)
-                DropdownMenuItem(value: s.id, child: Text(s.code)),
+                DropdownMenuItem(
+                  value: s.id,
+                  child: Text(s.code.isNotEmpty ? s.code : s.name),
+                ),
             ],
             onChanged: (v) {
               if (v != null) controller.setSubject(v);

@@ -20,6 +20,12 @@ class SubjectProgressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final tasks = app.tasks.where((t) => t.subject == subject.id).toList();
     final col = palette[subject.color.clamp(0, palette.length - 1)];
+    final avatarText = subject.code.isNotEmpty
+        ? subject.shortCode
+        : (subject.name.length >= 2
+            ? subject.name.substring(0, 2).toUpperCase()
+            : subject.name.toUpperCase());
+    final displayName = subject.code.isNotEmpty ? subject.code : subject.name;
 
     return Card2(
       onTap: onTap,
@@ -28,14 +34,14 @@ class SubjectProgressCard extends StatelessWidget {
           CircleAvatar(
             radius: 21,
             backgroundColor: col.withValues(alpha: 0.35),
-            child: Text(subject.shortCode, style: b1),
+            child: Text(avatarText, style: b1),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(subject.code, style: b1),
+                Text(displayName, style: b1),
                 Text(
                   '${tasks.where((t) => t.done).length} of ${tasks.length} tasks done',
                   style: s1,

@@ -41,7 +41,7 @@ class TaskDetailsScreen extends StatelessWidget {
                     children: [
                       Text(task.title, style: h1.copyWith(fontSize: 17)),
                       Text(
-                        '${fmt(task.due)} · ${app.sub(task.subject).code}',
+                        '${fmt(task.due)} · ${app.sub(task.subject).code.isNotEmpty ? app.sub(task.subject).code : app.sub(task.subject).name}',
                         style: s1,
                       ),
                     ],

@@ -45,7 +45,12 @@ class TaskListTile extends StatelessWidget {
                       color: task.done ? sub : null,
                     ),
                   ),
-                  Text(app.sub(task.subject).code, style: s1),
+                  Text(
+                    app.sub(task.subject).code.isNotEmpty
+                        ? app.sub(task.subject).code
+                        : app.sub(task.subject).name,
+                    style: s1,
+                  ),
                 ],
               ),
             ),

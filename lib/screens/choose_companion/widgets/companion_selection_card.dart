@@ -29,11 +29,15 @@ class CompanionSelectionCard extends StatelessWidget {
           ),
           child: Column(
             children: [
-              Image.asset(
-                type == 'dog'
-                    ? 'assets/images/happy_dog.png'
-                    : 'assets/images/happy_cat.png',
+              SizedBox(
+                width: 110,
                 height: 110,
+                child: Image.asset(
+                  type == 'dog'
+                      ? 'assets/images/happydog_lvl1-3.png'
+                      : 'assets/images/happycat_lvl1-3.png',
+                  fit: BoxFit.contain,
+                ),
               ),
               const SizedBox(height: 8),
               Text(type == 'dog' ? 'Dog' : 'Cat', style: b1),
