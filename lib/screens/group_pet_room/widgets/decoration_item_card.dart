@@ -7,6 +7,8 @@ import '../../../widgets/companion_header_cats.dart';
 
 class DecorationItemCard extends StatelessWidget {
   final RoomDecoration item;
+  final int groupLvl;
+  final String petType;
   final VoidCallback onUnlock;
   final VoidCallback onEquip;
   final VoidCallback onUnequip;
@@ -14,6 +16,8 @@ class DecorationItemCard extends StatelessWidget {
   const DecorationItemCard({
     super.key,
     required this.item,
+    required this.groupLvl,
+    required this.petType,
     required this.onUnlock,
     required this.onEquip,
     required this.onUnequip,
@@ -23,9 +27,12 @@ class DecorationItemCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final own = app.owned.contains(item.name);
     final equipped = app.isEquipped(item.name);
-    final lockedReq = item.cost < 0 && app.questsDone < 3;
+    final lockedLvl = groupLvl < item.minLevel;
+    final lockedReq = (item.cost < 0 && app.questsDone < 3) || lockedLvl;
     final subtitle = own
         ? (equipped ? 'Placed in room' : 'In inventory (Unequipped)')
+        : lockedLvl
+        ? 'Reach level ${item.minLevel} (now level $groupLvl)'
         : item.cost > 0
         ? '${item.cost} coins'
         : item.cost == 0
@@ -35,7 +42,7 @@ class DecorationItemCard extends StatelessWidget {
     return Card2(
       child: Row(
         children: [
-          IconBox(Image.asset(item.imagePath, width: 24, height: 24)),
+          IconBox(Image.asset(item.imageFor(petType), width: 24, height: 24)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -49,31 +56,31 @@ class DecorationItemCard extends StatelessWidget {
           if (own)
             equipped
                 ? TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: Colors.grey.shade200,
-                      foregroundColor: Colors.grey.shade800,
-                    ),
-                    onPressed: onUnequip,
-                    child: const Text(
-                      'Unequip',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 12,
-                      ),
-                    ),
-                  )
+              style: TextButton.styleFrom(
+                backgroundColor: Colors.grey.shade200,
+                foregroundColor: Colors.grey.shade800,
+              ),
+              onPressed: onUnequip,
+              child: const Text(
+                'Unequip',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                ),
+              ),
+            )
                 : TextButton(
-                    style: TextButton.styleFrom(backgroundColor: pr),
-                    onPressed: onEquip,
-                    child: const Text(
-                      'Equip',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 12,
-                      ),
-                    ),
-                  )
+              style: TextButton.styleFrom(backgroundColor: pr),
+              onPressed: onEquip,
+              child: const Text(
+                'Equip',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                ),
+              ),
+            )
           else if (lockedReq)
             const Chip(
               label: Text(

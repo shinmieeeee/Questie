@@ -12,6 +12,11 @@ class GroupPetRoomController {
   Group? get group => app.group(groupId);
 
   void unlock(BuildContext context, RoomDecoration item) {
+    final lvl = group?.lvl ?? 1;
+    if (lvl < item.minLevel) {
+      snack(context, 'Reach group level ${item.minLevel} to unlock this');
+      return;
+    }
     final cost = item.cost < 0 ? 0 : item.cost;
     if (app.coins < cost) {
       snack(context, 'Not enough coins yet – finish tasks to earn more');
