@@ -111,4 +111,48 @@ class GroupService {
     } catch (_) {}
     return levelledUp;
   }
+
+  static Future<void> archiveQuest(Group g, Quest q) async {
+    q.archived = true;
+    q.deleted = false;
+    app.notifyListeners();
+    try {
+      await sb.from('quests').update({'archived': true, 'deleted': false}).eq('id', q.id);
+    } catch (_) {}
+  }
+
+  static Future<void> unarchiveQuest(Group g, Quest q) async {
+    q.archived = false;
+    app.notifyListeners();
+    try {
+      await sb.from('quests').update({'archived': false}).eq('id', q.id);
+    } catch (_) {}
+  }
+
+  static Future<void> deleteQuest(Group g, Quest q) async {
+    q.deleted = true;
+    q.archived = false;
+    app.notifyListeners();
+    try {
+      await sb.from('quests').update({'deleted': true, 'archived': false}).eq('id', q.id);
+    } catch (_) {}
+  }
+
+  static Future<void> restoreQuest(Group g, Quest q) async {
+    q.deleted = false;
+    q.archived = false;
+    app.notifyListeners();
+    try {
+      await sb.from('quests').update({'deleted': false, 'archived': false}).eq('id', q.id);
+    } catch (_) {}
+  }
+
+  static Future<void> permanentDeleteQuest(Group g, Quest q) async {
+    g.quests.removeWhere((x) => x.id == q.id);
+    app.notifyListeners();
+    try {
+      await sb.from('quest_tasks').delete().eq('quest_id', q.id);
+      await sb.from('quests').delete().eq('id', q.id);
+    } catch (_) {}
+  }
 }

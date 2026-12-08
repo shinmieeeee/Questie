@@ -6,7 +6,7 @@ import '../../widgets/companion_header_cats.dart';
 
 class GroupQuestsController extends ChangeNotifier {
   final String groupId;
-  int selectedTab = 0;
+  int selectedTab = 0; // 0: Quests, 1: Archive, 2: Deleted, 3: Members, 4: Progress
 
   GroupQuestsController(this.groupId);
 

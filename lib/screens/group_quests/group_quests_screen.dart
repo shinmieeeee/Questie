@@ -6,6 +6,8 @@ import '../../theme/app_theme.dart';
 import '../../widgets/companion_header_cats.dart';
 import '../../widgets/xp_progress_bar.dart';
 import 'group_quests_controller.dart';
+import 'widgets/group_archive_tab.dart';
+import 'widgets/group_deleted_tab.dart';
 import 'widgets/group_members_tab.dart';
 import 'widgets/group_progress_tab.dart';
 import 'widgets/group_quests_tab.dart';
@@ -55,13 +57,15 @@ class _GroupQuestsScreenState extends State<GroupQuestsScreen> {
               ),
             ),
             Seg(
-              const ['Quests', 'Members', 'Progress'],
+              const ['Quests', 'Archive', 'Deleted', 'Members', 'Progress'],
               controller.selectedTab,
               controller.setTab,
             ),
             if (controller.selectedTab == 0) GroupQuestsTab(group: g),
-            if (controller.selectedTab == 1) GroupMembersTab(group: g),
-            if (controller.selectedTab == 2) GroupProgressTab(group: g),
+            if (controller.selectedTab == 1) GroupArchiveTab(group: g),
+            if (controller.selectedTab == 2) GroupDeletedTab(group: g),
+            if (controller.selectedTab == 3) GroupMembersTab(group: g),
+            if (controller.selectedTab == 4) GroupProgressTab(group: g),
           ],
           action: Row(
             mainAxisSize: MainAxisSize.min,

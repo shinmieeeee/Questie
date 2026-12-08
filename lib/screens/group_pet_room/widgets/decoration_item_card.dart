@@ -8,19 +8,24 @@ import '../../../widgets/companion_header_cats.dart';
 class DecorationItemCard extends StatelessWidget {
   final RoomDecoration item;
   final VoidCallback onUnlock;
+  final VoidCallback onEquip;
+  final VoidCallback onUnequip;
 
   const DecorationItemCard({
     super.key,
     required this.item,
     required this.onUnlock,
+    required this.onEquip,
+    required this.onUnequip,
   });
 
   @override
   Widget build(BuildContext context) {
     final own = app.owned.contains(item.name);
+    final equipped = app.isEquipped(item.name);
     final lockedReq = item.cost < 0 && app.questsDone < 3;
     final subtitle = own
-        ? 'Placed in room'
+        ? (equipped ? 'Placed in room' : 'In inventory (Unequipped)')
         : item.cost > 0
         ? '${item.cost} coins'
         : item.cost == 0
@@ -42,19 +47,33 @@ class DecorationItemCard extends StatelessWidget {
             ),
           ),
           if (own)
-            const Chip(
-              label: Text(
-                'Unlocked',
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF2D7A4A),
-                ),
-              ),
-              backgroundColor: Color(0xFFDFF3E6),
-              side: BorderSide.none,
-              padding: EdgeInsets.zero,
-            )
+            equipped
+                ? TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: Colors.grey.shade200,
+                      foregroundColor: Colors.grey.shade800,
+                    ),
+                    onPressed: onUnequip,
+                    child: const Text(
+                      'Unequip',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                      ),
+                    ),
+                  )
+                : TextButton(
+                    style: TextButton.styleFrom(backgroundColor: pr),
+                    onPressed: onEquip,
+                    child: const Text(
+                      'Equip',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                      ),
+                    ),
+                  )
           else if (lockedReq)
             const Chip(
               label: Text(

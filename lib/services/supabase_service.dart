@@ -60,6 +60,22 @@ class AppState extends ChangeNotifier {
   List<String> get owned => profile.owned;
   set owned(List<String> v) => profile.owned = v;
 
+  List<String> get equipped => profile.equipped;
+  set equipped(List<String> v) => profile.equipped = v;
+
+  bool isEquipped(String name) => profile.equipped.contains(name);
+  bool isOwned(String name) => profile.owned.contains(name);
+
+  bool _unreadNotifications = true;
+  bool get hasUnreadNotifications => _unreadNotifications;
+  void markNotificationsRead() {
+    _unreadNotifications = false;
+    notifyListeners();
+  }
+  void resetNotificationsRead() {
+    _unreadNotifications = true;
+  }
+
   String get petType => petModel.type;
   set petType(String v) => petModel.type = v;
 
@@ -155,6 +171,7 @@ class AppState extends ChangeNotifier {
       helped = (p['helped'] as int?) ?? 0;
       mode = (p['theme_mode'] as int?) ?? 1;
       owned = List<String>.from((p['owned'] as List?) ?? ['Cozy Rug']);
+      equipped = List<String>.from((p['equipped'] as List?) ?? ['Cozy Rug']);
 
       subjects = [
         for (final r in await sb.from('subjects').select().eq('owner_id', uid))
@@ -226,6 +243,7 @@ class AppState extends ChangeNotifier {
         'helped': helped,
         'theme_mode': mode,
         'owned': owned,
+        'equipped': equipped,
       }).eq('id', uid);
 
       if (subjects.isNotEmpty) {
@@ -266,7 +284,8 @@ class AppState extends ChangeNotifier {
     tasks = [];
     groups = [];
     owned = ['Cozy Rug'];
-    _kTask = {};
+    equipped = ['Cozy Rug'];
+    _unreadNotifications = true;
     _kSubject = {};
     super.notifyListeners();
   }

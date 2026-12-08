@@ -8,6 +8,7 @@ class UserProfile {
   int helped;
   int themeMode;
   List<String> owned;
+  List<String> equipped;
 
   UserProfile({
     this.uid = '',
@@ -19,5 +20,7 @@ class UserProfile {
     this.helped = 0,
     this.themeMode = 1,
     List<String>? owned,
-  }) : owned = owned ?? ['Cozy Rug'];
+    List<String>? equipped,
+  })  : owned = owned ?? ['Cozy Rug'],
+        equipped = equipped ?? ['Cozy Rug'];
 }

@@ -59,7 +59,7 @@ class GroupPetRoomScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (app.owned.contains('Bookshelf'))
+                  if (app.isEquipped('Bookshelf'))
                     Positioned(
                       right: 4,
                       bottom: 0,
@@ -70,7 +70,7 @@ class GroupPetRoomScreen extends StatelessWidget {
                         fit: BoxFit.contain,
                       ),
                     ),
-                  if (app.owned.contains('Cozy Rug'))
+                  if (app.isEquipped('Cozy Rug'))
                     Positioned(
                       bottom: 12,
                       child: Image.asset(
@@ -80,7 +80,7 @@ class GroupPetRoomScreen extends StatelessWidget {
                         fit: BoxFit.contain,
                       ),
                     ),
-                  if (app.owned.contains('Study Lamp'))
+                  if (app.isEquipped('Study Lamp'))
                     Positioned(
                       left: 48,
                       bottom: 14,
@@ -122,6 +122,8 @@ class GroupPetRoomScreen extends StatelessWidget {
             DecorationItemCard(
               item: item,
               onUnlock: () => controller.unlock(context, item),
+              onEquip: () => controller.equip(item.name),
+              onUnequip: () => controller.unequip(item.name),
             ),
         ]);
       },

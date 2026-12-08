@@ -19,4 +19,12 @@ class GroupPetRoomController {
     }
     PetService.unlockDecoration(item.name, cost);
   }
+
+  void equip(String name) {
+    PetService.equipDecoration(name);
+  }
+
+  void unequip(String name) {
+    PetService.unequipDecoration(name);
+  }
 }

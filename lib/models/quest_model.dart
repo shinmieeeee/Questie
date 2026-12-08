@@ -41,6 +41,8 @@ class Quest {
   DateTime due;
   int pri;
   bool rewarded;
+  bool archived;
+  bool deleted;
   List<QuestTask> tasks;
 
   Quest(
@@ -51,6 +53,8 @@ class Quest {
         this.desc = '',
         this.pri = 1,
         this.rewarded = false,
+        this.archived = false,
+        this.deleted = false,
         List<QuestTask>? tasks,
       }) : tasks = tasks ?? [];
 
@@ -66,6 +70,8 @@ class Quest {
     desc: (m['description'] as String?) ?? '',
     pri: (m['priority'] as int?) ?? 1,
     rewarded: (m['rewarded'] as bool?) ?? false,
+    archived: (m['archived'] as bool?) ?? false,
+    deleted: (m['deleted'] as bool?) ?? false,
     tasks: [
       for (final x in (m['quest_tasks'] as List? ?? []))
         QuestTask.fromRow(Map<String, dynamic>.from(x as Map))

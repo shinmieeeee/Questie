@@ -16,6 +16,25 @@ class PetService {
     app.change(() {
       app.coins -= cost;
       app.owned.add(name);
+      if (!app.equipped.contains(name)) {
+        app.equipped.add(name);
+      }
+    });
+  }
+
+  static void equipDecoration(String name) {
+    app.change(() {
+      if (app.owned.contains(name) && !app.equipped.contains(name)) {
+        app.equipped.add(name);
+      }
+    });
+  }
+
+  static void unequipDecoration(String name) {
+    app.change(() {
+      if (app.equipped.contains(name)) {
+        app.equipped.remove(name);
+      }
     });
   }
 }

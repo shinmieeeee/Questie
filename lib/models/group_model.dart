@@ -1,4 +1,5 @@
 import 'quest_model.dart';
+import '../services/supabase_service.dart';
 
 class Member {
   final String id;
@@ -62,7 +63,17 @@ class Group {
     final mood = isSad ? 'sad' : 'happy';
     return 'assets/images/$mood${kind}_$_levelSuffix.png';
   }
-  List<Quest> get active => quests.where((q) => !q.complete).toList();
+  /// Quests that are not archived or deleted (shown on the Active list).
+  List<Quest> get liveQuests => quests.where((q) => !q.archived && !q.deleted).toList();
+
+  /// Quests the user has archived (shown on the Archived list).
+  List<Quest> get archivedQuests => quests.where((q) => q.archived && !q.deleted).toList();
+
+  /// Quests the user has deleted (shown on the Deleted list).
+  List<Quest> get deletedQuests => quests.where((q) => q.deleted).toList();
+
+  List<Quest> get active =>
+      quests.where((q) => !q.archived && !q.complete).toList();
 
   String nameOf(String uid) {
     for (final m in members) {
@@ -80,6 +91,12 @@ class Group {
   }
 
   factory Group.fromRow(Map<String, dynamic> m) {
+    final gid = m['id'] as String;
+    final existingGroup = app.group(gid);
+    final existingQuestsMap = {
+      for (final q in existingGroup?.quests ?? <Quest>[]) q.id: q
+    };
+
     final mem = [
       for (final x in (m['group_members'] as List? ?? []))
         Member(
@@ -90,7 +107,7 @@ class Group {
     ]..sort((a, b) => a.role == 'leader' ? -1 : b.role == 'leader' ? 1 : 0);
 
     return Group(
-      m['id'] as String,
+      gid,
       m['name'] as String,
       m['code'] as String,
       desc: (m['description'] as String?) ?? '',
@@ -101,8 +118,17 @@ class Group {
       members: mem,
       quests: [
         for (final q in (m['quests'] as List? ?? []))
-          Quest.fromRow(Map<String, dynamic>.from(q as Map))
+          _parseQuest(Map<String, dynamic>.from(q as Map), existingQuestsMap[q['id'] as String?])
       ],
     );
+  }
+
+  static Quest _parseQuest(Map<String, dynamic> qMap, Quest? localQuest) {
+    final q = Quest.fromRow(qMap);
+    if (localQuest != null) {
+      if (localQuest.archived) q.archived = true;
+      if (localQuest.deleted) q.deleted = true;
+    }
+    return q;
   }
 }

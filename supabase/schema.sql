@@ -7,7 +7,8 @@ create table profiles (
   xp int not null default 0, lvl int not null default 1, coins int not null default 0,
   early int not null default 0, helped int not null default 0,
   theme_mode int not null default 1,            -- 0 light, 1 system, 2 dark
-  owned text[] not null default '{"Cozy Rug"}'
+  owned text[] not null default '{"Cozy Rug"}',
+  equipped text[] not null default '{"Cozy Rug"}'
 );
 
 create table subjects (
@@ -50,6 +51,8 @@ create table quests (
   title text not null, description text not null default '',
   start_date date not null, due_date date not null,
   priority int not null default 1, rewarded boolean not null default false,
+  archived boolean not null default false,
+  deleted boolean not null default false,
   created_at timestamptz not null default now()
 );
 
@@ -151,7 +154,9 @@ create policy "leave group"          on group_members for delete using (user_id 
 create policy "members read quests"   on quests for select using (is_member(group_id));
 create policy "members add quests"    on quests for insert with check (is_member(group_id));
 create policy "members update quests" on quests for update using (is_member(group_id));
+create policy "members delete quests" on quests for delete using (is_member(group_id));
 
 create policy "members read qtasks"   on quest_tasks for select using (is_quest_member(quest_id));
 create policy "members add qtasks"    on quest_tasks for insert with check (is_quest_member(quest_id));
 create policy "members update qtasks" on quest_tasks for update using (is_quest_member(quest_id));
+create policy "members delete qtasks" on quest_tasks for delete using (is_quest_member(quest_id));
