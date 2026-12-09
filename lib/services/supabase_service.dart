@@ -9,6 +9,7 @@ import '../models/subject_model.dart';
 import '../models/task_model.dart';
 import '../models/user_profile.dart';
 import '../theme/app_theme.dart';
+import 'group_service.dart';
 
 SupabaseClient get sb => Supabase.instance.client;
 final navKey = GlobalKey<NavigatorState>();
@@ -212,6 +213,9 @@ class AppState extends ChangeNotifier {
         for (final r in rows)
           Group.fromRow(Map<String, dynamic>.from(r as Map))
       ];
+      for (final g in groups) {
+        await GroupService.loadQuestFlags(g);
+      }
       if (!quiet) super.notifyListeners();
     } catch (_) {}
   }

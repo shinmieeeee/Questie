@@ -1,3 +1,4 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/group_model.dart';
 import '../models/quest_model.dart';
 import '../theme/app_theme.dart';
@@ -112,10 +113,33 @@ class GroupService {
     return levelledUp;
   }
 
+  static Future<void> _saveQuestFlags(Group g) async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      final archivedIds = g.quests.where((q) => q.archived).map((q) => q.id).toList();
+      final deletedIds = g.quests.where((q) => q.deleted).map((q) => q.id).toList();
+      await p.setStringList('archived_quests_${g.id}', archivedIds);
+      await p.setStringList('deleted_quests_${g.id}', deletedIds);
+    } catch (_) {}
+  }
+
+  static Future<void> loadQuestFlags(Group g) async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      final archivedIds = p.getStringList('archived_quests_${g.id}') ?? [];
+      final deletedIds = p.getStringList('deleted_quests_${g.id}') ?? [];
+      for (final q in g.quests) {
+        if (archivedIds.contains(q.id)) q.archived = true;
+        if (deletedIds.contains(q.id)) q.deleted = true;
+      }
+    } catch (_) {}
+  }
+
   static Future<void> archiveQuest(Group g, Quest q) async {
     q.archived = true;
     q.deleted = false;
     app.notifyListeners();
+    await _saveQuestFlags(g);
     try {
       await sb.from('quests').update({'archived': true, 'deleted': false}).eq('id', q.id);
     } catch (_) {}
@@ -124,6 +148,7 @@ class GroupService {
   static Future<void> unarchiveQuest(Group g, Quest q) async {
     q.archived = false;
     app.notifyListeners();
+    await _saveQuestFlags(g);
     try {
       await sb.from('quests').update({'archived': false}).eq('id', q.id);
     } catch (_) {}
@@ -133,6 +158,7 @@ class GroupService {
     q.deleted = true;
     q.archived = false;
     app.notifyListeners();
+    await _saveQuestFlags(g);
     try {
       await sb.from('quests').update({'deleted': true, 'archived': false}).eq('id', q.id);
     } catch (_) {}
@@ -142,6 +168,7 @@ class GroupService {
     q.deleted = false;
     q.archived = false;
     app.notifyListeners();
+    await _saveQuestFlags(g);
     try {
       await sb.from('quests').update({'deleted': false, 'archived': false}).eq('id', q.id);
     } catch (_) {}
@@ -150,6 +177,7 @@ class GroupService {
   static Future<void> permanentDeleteQuest(Group g, Quest q) async {
     g.quests.removeWhere((x) => x.id == q.id);
     app.notifyListeners();
+    await _saveQuestFlags(g);
     try {
       await sb.from('quest_tasks').delete().eq('quest_id', q.id);
       await sb.from('quests').delete().eq('id', q.id);
